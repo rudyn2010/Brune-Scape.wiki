@@ -1,4 +1,4 @@
-## Wireframe for BruneScape
+## Wireframe for Brune-Scape
 
 ### Splash Page
 
