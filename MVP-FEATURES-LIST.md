@@ -16,9 +16,9 @@ Brune-Scape, a study application for RuneScape, is a website for users to create
 
 ### 4. Cards
 
-### 5. Mastery 
+### 5. Classes
 
-### 6. Classes
+### 6. Mastery 
 
 ### 7. Production README
 
