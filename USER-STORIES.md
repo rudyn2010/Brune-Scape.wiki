@@ -41,28 +41,28 @@
 ### Create Decks 
 
 * As a logged in user, I want to be able to create new decks that will be groups of cards for a single topic. 
-  * When I'm on the `/dashboard/decks` page:
+  * When I'm on the `/decks` page:
     * I will be able to create a new deck.
       * The deck will be used as the organizational way of grouping cards by a similar topic for studying later.
 
 ### Viewing Decks
 
 * As a logged in user, I want to be able to view the collection of all the decks that I have created.
-  * When I'm on the `/dashboards/decks` page:
+  * When I'm on the `/decks` page:
     * I can view the decks that I have created in the past.
       * So that I can read and interact with them and study the material that the decks were created for. 
 
 ### Updating Decks
 
 * As a logged in user, I want to be able to edit my Decks by clicking an Edit button associated with the Deck from the dashboard. 
-  * When I'm on the `/dashboard/decks` page:
+  * When I'm on the `/decks` page:
     * I can click "Edit" or the 3 dot icon to make permanent changes to the deck that I have already created. 
       * So I can add and remove cards when new study material is needed or when cards become outdated.
 
 ### Deleting Decks
 
 * As a logged in user, I want to be able to delete my Decks by clicking a Delete button associated with the Deck anywhere the Deck appears.
-  * When I'm on the `/dashboard/decks` page:
+  * When I'm on the `/decks` page:
     * I can click "Delete" or into a drop down menu with Delete or Remove to permanently remove a deck that I have created. 
       * So that when I am studying, I can easily remove it and declutter my dashboard of decks. 
 
@@ -71,28 +71,28 @@
 ### Create Cards
 
 * As a logged in user, I want to be able to create new Cards that will be associated with pre-existing Deck.
-  * When I'm on the `/dashboard/decks/<int:deckId>/cards/new` page:
+  * When I'm on the `/decks/<int:deckId>/cards` page:
     * I can create and write a new card that will be associated with a Deck.
       * So that I can revisit them and study them in the future.
 
 ### Viewing Cards
 
 * As a logged in user, I want to be able to view the collection of cards within a Deck.
-  * When I'm on the `` page:
+  * When I'm on the `/decks/<int:deckId>/cards` page:
     * I can view all the cards that I have created for an existing Deck.
       * So that I can interact with them and use them for their study purposes. 
 
 ### Updating Cards
 
 * As a logged in user, I want to be able to edit the cards that I have made by click an Edit button associated with the card anywhere the card appears.
-  * When I am on the `/cards/<int:cardId>` page:
+  * When I am on the `/decks/<int:deckId>/cards` page:
     * I can click "Edit" to make permanent changes to the cards that I have created.
       * So that I can fix any errors or update any information that I have made in my Card.
 
 ### Deleting Cards
 
 * As a logged in user, I want to be able to delete my Cards by clicking a Delete button associated with that said Card.
-  * When Im on the `` page:
+  * When Im on the `/decks/<int:deckId>/cards` page:
     * I can click "Delete" to permanently delete a Card that I have created.
       * So that when I am done with a card or when it is no longer applicable it may be deleted in an easy manner. 
 
