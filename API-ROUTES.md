@@ -404,3 +404,220 @@ Deletes an existing Deck.
     }
     ```
 
+## Cards
+
+### Get all Cards
+
+Returns all the Cards.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/cards
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "cards": []
+    }
+    ```
+
+### Get all Cards owned by the Current User
+
+Returns all the cards owned (created) by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/cards/current_user
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "cards": []
+    }
+    ```
+
+### Get a Card from an Id
+
+Returns the details of a Card specified by its Id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/cards/:cardId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+       "id": 1,
+       "class_id": "",
+       "owner_id": 1,
+       "name": "Slayer",
+       "cards": []
+    }
+    ```
+
+### Create a Card
+
+Creates and returns a New Card.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/cards/new
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "New Card",
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 5,
+      "name": "New Deck",
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "name": "Deck names should be between 2 - 50 chars",
+      }
+    }
+    ```
+
+### Edit a Card
+
+Updates and returns an existing Card.
+
+* Require Authentication: true
+* Require proper authorization: Card must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/decks/:deckId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "Update New Deck",
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 5,
+      "name": "Update New Deck",
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "name": "Deck names should be between 2 - 50 chars",
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Deck with the specified Id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Deck couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Card
+
+Deletes an existing Card.
+
+* Require Authentication: true
+* Require proper authorization: Card must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/decks/:deckId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Deck with the specified Id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Card couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
